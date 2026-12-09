@@ -367,7 +367,7 @@ a.svc:hover .svc__go svg{transform:translateX(4px)}
 .footer a{transition:color .2s}
 .footer a:hover{color:var(--orange)}
 .footer__bar{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;font-size:.820rem}
-.totop{position:fixed;right:22px;bottom:22px;z-index:90;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;box-shadow:var(--shadow);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .3s}
+.totop{position:fixed;right:30px;bottom:104px;z-index:90;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;box-shadow:var(--shadow);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .3s}
 .totop.is-on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--orange-2)}
 
