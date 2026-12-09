@@ -353,11 +353,6 @@ a.svc:hover .svc__go svg{transform:translateX(4px)}
 .form__fine a{color:var(--orange-2);font-weight:700;text-decoration:underline}
 .form__fine.is-err{color:var(--red);font-weight:700}
 
-/* ---------- WhatsApp flotante ---------- */
-.wa{position:fixed;left:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border-radius:999px;background:#1faa59;color:#fff;font-weight:700;font-size:.920rem;box-shadow:0 16px 34px -12px rgba(0,0,0,.5);transition:transform .25s var(--ease),background .25s}
-.wa:hover{transform:translateY(-3px);background:#17924b}
-.wa svg{width:22px;height:22px;fill:currentColor;stroke:none}
-
 /* ---------- Footer ---------- */
 .footer{background:var(--navy-3);color:#93a7bd;padding:64px 0 0;font-size:.920rem}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.200fr;gap:40px;padding-bottom:44px}
@@ -401,8 +396,6 @@ a.svc:hover .svc__go svg{transform:translateX(4px)}
   .posts,.caps__grid,.form__row,.svcs{grid-template-columns:1fr}
   .role{padding:26px 22px}
   .form{padding:22px 18px}
-  .wa span{display:none}
-  .wa{padding:14px}
   .stats{grid-template-columns:1fr}
   .head--row{flex-direction:column;align-items:flex-start}
   .mock__body{grid-template-columns:1fr;justify-items:center}
