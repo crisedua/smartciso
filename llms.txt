@@ -1,0 +1,37 @@
+# SmartCISO
+
+> SmartCISO es una plataforma en la nube, con sede en Santiago de Chile, para implementar, certificar y mantener la norma ISO 27001:2022. Reúne riesgos, controles del Anexo A, auditorías, incidentes, proveedores, documentos y evidencias en un solo sistema, y se complementa con servicios de consultoría.
+
+## Para quién es
+- Gerentes generales: cumplir la ley y no quedar fuera de licitaciones o clientes que exigen ISO 27001.
+- Gerentes de seguridad (CISO): gestionar el sistema de seguridad de la información (SGSI) sin planillas, con alertas y reportes para la gerencia.
+- Auditores internos: planificar auditorías y encontrar la evidencia de cada control, con historial de hallazgos y acciones correctivas.
+- Asesores y consultores ISO 27001: usar la plataforma con sus clientes, revenderla o referirla mediante el programa de partners.
+
+## Planes
+- PRO-PYME: empresas de menos de 10 personas. 2 usuarios de gestión, 50 colaboradores, 2 GB. No incluye gestión de requisitos para certificación.
+- PRO: empresas de hasta 100 personas. 10 usuarios de gestión, 100 colaboradores, 5 GB. Incluye hoja de ruta de certificación, auditorías, no conformidades, incidentes y evaluación de proveedores.
+- Enterprise: empresas de hasta 250 personas. 20 usuarios de gestión, 250 colaboradores, 10 GB. Suma integraciones por API y Active Directory.
+- Los precios se cotizan según el caso.
+
+## Servicios
+Implementación ISO 27001, acompañamiento a la certificación, CISO como servicio, auditorías, hacking ético, monitoreo continuo y capacitación.
+
+## Datos útiles
+- La certificación ISO 27001 la otorga un organismo certificador independiente; SmartCISO prepara a la empresa para esa auditoría.
+- Implementar ISO 27001 toma entre 8 y 12 meses, según el punto de partida.
+- Contexto legal en Chile: Ley Marco de Ciberseguridad y Ley de Protección de Datos Personales.
+
+## Páginas
+- [Inicio](https://smartciso.cl/)
+- [Plataforma](https://smartciso.cl/plataforma-iso-27001/)
+- [Planes y servicios](https://smartciso.cl/servicios-iso-27001/)
+- [Programa de partners](https://smartciso.cl/partners/)
+- [Norma ISO 27001](https://smartciso.cl/norma-iso-27001/)
+- [Blog](https://smartciso.cl/blog-seguridad-informacion/)
+
+## Contacto
+- WhatsApp: +56 9 7812 9193
+- Teléfono: +56 2 2712 0529
+- Correo: contacto@smartciso.cl
+- Dirección: Augusto Leguía Norte 85, Providencia, Santiago de Chile

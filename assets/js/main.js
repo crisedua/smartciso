@@ -50,7 +50,7 @@
   };
 
   /* ---------- Aparición al hacer scroll ---------- */
-  $$('.caps__grid, .bens, .plans, .posts, .stats').forEach(g =>
+  $$('.caps__grid, .trigs, .steps, .tiers, .pways, .posts, .stats').forEach(g =>
     $$('.reveal', g).forEach((el, i) => el.style.setProperty('--d', i * 90 + 'ms')));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -64,7 +64,7 @@
 
   /* ---------- Hero: palabra rotativa (efecto tipeo) ---------- */
   const rot = $('#rot');
-  const words = ['auditorías', 'licitaciones', 'certificar', 'la Ley Marco', 'tus clientes'];
+  const words = ['licitaciones', 'auditorías', 'certificar', 'la Ley Marco', 'tus clientes'];
   if (!reduce) {
     let wi = 0, ci = words[0].length, del = true;
     const type = () => {
@@ -165,38 +165,28 @@
     }).observe(hero);
   }
 
-  /* ---------- Switch riesgo / ventaja ---------- */
-  const sw = $('#switch');
-  $$('.switch__list li', sw).forEach(li => li.style.setProperty('--i', [...li.parentNode.children].indexOf(li)));
-  $$('[role="tab"]', sw).forEach(btn => btn.addEventListener('click', () => {
-    const mode = btn.dataset.mode;
-    sw.dataset.mode = mode;
-    $$('[role="tab"]', sw).forEach(b => b.setAttribute('aria-selected', b === btn));
-    $$('[data-panel]', sw).forEach(p => { p.hidden = p.dataset.panel !== mode; });
-  }));
-
-  /* ---------- Plataforma: pestañas con autoplay ---------- */
-  const story = $('#story'), tabs = $$('.story__tab', story), imgs = $$('.story__stage img', story);
-  const DUR = 6000;
-  let si = 0, timer;
-  story.style.setProperty('--dur', DUR + 'ms');
-  const show = i => {
-    si = i;
-    tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i); });
-    imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+  /* ---------- Roles: pestañas por comprador ---------- */
+  const roleTabs = $$('.roles__tab'), rolePanels = $$('.role');
+  const showRole = (id, focus) => {
+    roleTabs.forEach(t => {
+      const on = t.dataset.role === id;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    rolePanels.forEach(p => { p.hidden = p.id !== 'panel-' + id; });
   };
-  const play = () => {
-    if (reduce) return;
-    clearInterval(timer);
-    story.classList.remove('is-play'); void story.offsetWidth; story.classList.add('is-play');
-    timer = setInterval(() => { show((si + 1) % tabs.length); restartBar(); }, DUR);
-  };
-  const restartBar = () => { story.classList.remove('is-play'); void story.offsetWidth; story.classList.add('is-play'); };
-  const stop = () => { clearInterval(timer); story.classList.remove('is-play'); };
-  tabs.forEach((t, i) => t.addEventListener('click', () => { show(i); play(); }));
-  story.addEventListener('pointerenter', stop);
-  story.addEventListener('pointerleave', play);
-  new IntersectionObserver(([e]) => e.isIntersecting ? play() : stop(), { threshold: .3 }).observe(story);
+  roleTabs.forEach((t, i) => {
+    t.addEventListener('click', () => showRole(t.dataset.role));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      showRole(roleTabs[(i + d + roleTabs.length) % roleTabs.length].dataset.role, true);
+    });
+  });
+  $$('.hero__roles [data-role]').forEach(a => a.addEventListener('click', () => showRole(a.dataset.role)));
 
   /* ---------- Capacidades: brillo que sigue al cursor ---------- */
   $$('.cap').forEach(c => c.addEventListener('pointermove', e => {
@@ -234,7 +224,7 @@
         ? ['Hay brechas por cerrar', 'Ya avanzaste, pero quedan controles por formalizar. Una evaluación completa te dice cuáles priorizar.']
         : ['Estás en la etapa inicial', 'Buen momento para partir con método. Te ayudamos a implementar el SGSI desde cero y sin planillas.'];
     qTitle.textContent = title; qMsg.textContent = msg;
-    qMail.href = 'mailto:contacto@smartciso.cl?subject=' + encodeURIComponent('Autoevaluación ISO 27.001') +
+    qMail.href = 'mailto:contacto@smartciso.cl?subject=' + encodeURIComponent('Autoevaluación ISO 27001') +
       '&body=' + encodeURIComponent(`Hola, hice la autoevaluación rápida y obtuve ${pct}% de preparación. Quiero la evaluación completa de brechas.`);
     qRing.style.strokeDasharray = CIRC; qRing.style.strokeDashoffset = CIRC;
     requestAnimationFrame(() => requestAnimationFrame(() => setRing(qRing, pct)));
@@ -248,6 +238,42 @@
     qi = 0; score = 0; qResult.hidden = true; qStage.hidden = false; renderQ();
   });
   renderQ();
+
+  /* ---------- Formulario de contacto: arma el mensaje y lo abre en WhatsApp ---------- */
+  const WA = '56978129193', MAIL = 'contacto@smartciso.cl';
+  const lead = $('#lead'), leadMsg = $('#leadMsg'), fCargo = $('#fCargo'), fNeed = $('#fNeed'), fPlan = $('#fPlan');
+  // Los botones de cada sección dejan el formulario precargado
+  $$('[data-cargo], [data-plan]').forEach(a => a.addEventListener('click', () => {
+    if (a.dataset.cargo) {
+      fCargo.value = a.dataset.cargo;
+      if (a.dataset.cargo.startsWith('Asesor')) fNeed.value = 'Ser partner o asesor';
+    }
+    if (a.dataset.plan) { fPlan.value = a.dataset.plan; fNeed.value = 'Una cotización'; }
+  }));
+  lead.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = $$('[required]', lead).filter(f => !f.value.trim());
+    $$('.is-bad', lead).forEach(f => f.classList.remove('is-bad'));
+    if (bad.length) {
+      bad.forEach(f => f.classList.add('is-bad'));
+      leadMsg.textContent = 'Completa los campos marcados para enviar tu solicitud.';
+      leadMsg.classList.add('is-err');
+      bad[0].focus();
+      return;
+    }
+    const d = Object.fromEntries(new FormData(lead));
+    const text = [
+      `Hola, soy ${d.nombre} de ${d.empresa}.`,
+      `Rol: ${d.cargo}`,
+      d.tamano && `Tamaño: ${d.tamano}`,
+      `Necesito: ${d.necesidad}${d.plan ? ` (plan ${d.plan})` : ''}`,
+      `Contacto: ${d.contacto}`
+    ].filter(Boolean).join('\n');
+    const mail = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud desde smartciso.cl: ' + d.necesidad)}&body=${encodeURIComponent(text)}`;
+    leadMsg.classList.remove('is-err');
+    leadMsg.innerHTML = 'Se abrió WhatsApp con tu mensaje listo. Solo falta enviarlo. ¿Prefieres correo? <a href="' + mail + '">Enviar por correo</a>.';
+    open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
 
   /* ---------- FAQ: una abierta a la vez ---------- */
   const dets = $$('.acc details');
