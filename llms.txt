@@ -19,8 +19,13 @@ Implementación ISO 27001, acompañamiento a la certificación, CISO como servic
 
 ## Datos útiles
 - La certificación ISO 27001 la otorga un organismo certificador independiente; SmartCISO prepara a la empresa para esa auditoría.
-- Implementar ISO 27001 toma entre 8 y 12 meses, según el punto de partida.
-- Contexto legal en Chile: Ley Marco de Ciberseguridad y Ley de Protección de Datos Personales.
+- Implementar ISO 27001 toma entre 8 y 12 meses, según el punto de partida. El certificado dura tres años, con auditorías de seguimiento anuales.
+- ISO/IEC 27001:2022 tiene 93 controles en su Anexo A: organizacionales (37), de personas (8), físicos (14) y tecnológicos (34).
+- Pasos para certificar: definir el alcance, diagnosticar brechas, evaluar y tratar riesgos, elaborar la declaración de aplicabilidad e implementar controles, auditoría interna y revisión por la dirección, auditoría de certificación.
+- Ley 21.663 (Marco de Ciberseguridad, abril de 2024): creó la Agencia Nacional de Ciberseguridad (ANCI). Los operadores de importancia vital deben mantener un sistema de gestión de seguridad de la información continuo. Multas de hasta 20.000 UTM, y hasta 40.000 UTM para operadores de importancia vital.
+- Ley 21.719 (Protección de Datos Personales): rige desde el 1 de diciembre de 2026 y creó la Agencia de Protección de Datos Personales. Multas de hasta 20.000 UTM.
+- Experiencia del equipo: 13 años, más de 40 clientes y más de 40 proyectos.
+- Página actualizada en diciembre de 2026.
 
 ## Páginas
 - [Inicio](https://smartciso.cl/)

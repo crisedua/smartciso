@@ -50,7 +50,7 @@
   };
 
   /* ---------- Aparición al hacer scroll ---------- */
-  $$('.caps__grid, .trigs, .steps, .tiers, .svcs, .pways, .posts, .stats').forEach(g =>
+  $$('.caps__grid, .trigs, .steps, .tiers, .svcs, .pways, .guide, .posts, .stats').forEach(g =>
     $$('.reveal', g).forEach((el, i) => el.style.setProperty('--d', i * 90 + 'ms')));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -111,60 +111,6 @@
     });
   }
 
-  /* ---------- Hero: red de nodos en canvas ---------- */
-  const cv = $('#net');
-  if (cv && !reduce) {
-    const ctx = cv.getContext('2d');
-    let w, h, pts = [], raf, mouse = { x: -999, y: -999 };
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const size = () => {
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(70, Math.round(w * h / 22000));
-      pts = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
-      }));
-    };
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 140) {
-            ctx.strokeStyle = `rgba(245,130,32,${.22 * (1 - d / 140)})`;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (dm < 190) {
-          ctx.strokeStyle = `rgba(255,179,71,${.5 * (1 - dm / 190)})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-        }
-        ctx.fillStyle = 'rgba(255,255,255,.55)';
-        ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, 7); ctx.fill();
-      }
-      raf = requestAnimationFrame(draw);
-    };
-    const hero = cv.parentElement;
-    hero.addEventListener('pointermove', e => {
-      const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
-    addEventListener('resize', size);
-    size();
-    new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(raf);
-      if (e.isIntersecting) raf = requestAnimationFrame(draw);
-    }).observe(hero);
-  }
-
   /* ---------- Roles: pestañas por comprador ---------- */
   const roleTabs = $$('.roles__tab'), rolePanels = $$('.role');
   const showRole = (id, focus) => {
@@ -187,13 +133,6 @@
     });
   });
   $$('.hero__roles [data-role]').forEach(a => a.addEventListener('click', () => showRole(a.dataset.role)));
-
-  /* ---------- Capacidades: brillo que sigue al cursor ---------- */
-  $$('.cap').forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', e.clientX - r.left + 'px');
-    c.style.setProperty('--my', e.clientY - r.top + 'px');
-  }));
 
   /* ---------- Autoevaluación rápida ---------- */
   const QUESTIONS = [
