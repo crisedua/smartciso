@@ -50,7 +50,7 @@
   };
 
   /* ---------- Aparición al hacer scroll ---------- */
-  $$('.caps__grid, .trigs, .steps, .tiers, .pways, .posts, .stats').forEach(g =>
+  $$('.caps__grid, .trigs, .steps, .tiers, .svcs, .pways, .posts, .stats').forEach(g =>
     $$('.reveal', g).forEach((el, i) => el.style.setProperty('--d', i * 90 + 'ms')));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -243,12 +243,13 @@
   const WA = '56978129193', MAIL = 'contacto@smartciso.cl';
   const lead = $('#lead'), leadMsg = $('#leadMsg'), fCargo = $('#fCargo'), fNeed = $('#fNeed'), fPlan = $('#fPlan');
   // Los botones de cada sección dejan el formulario precargado
-  $$('[data-cargo], [data-plan]').forEach(a => a.addEventListener('click', () => {
+  $$('[data-cargo], [data-plan], [data-servicio]').forEach(a => a.addEventListener('click', () => {
     if (a.dataset.cargo) {
       fCargo.value = a.dataset.cargo;
       if (a.dataset.cargo.startsWith('Asesor')) fNeed.value = 'Ser partner o asesor';
     }
-    if (a.dataset.plan) { fPlan.value = a.dataset.plan; fNeed.value = 'Una cotización'; }
+    if (a.dataset.plan) { fPlan.value = 'plan ' + a.dataset.plan; fNeed.value = 'Una cotización'; }
+    if (a.dataset.servicio) { fPlan.value = 'servicio: ' + a.dataset.servicio; fNeed.value = 'Una cotización'; }
   }));
   lead.addEventListener('submit', e => {
     e.preventDefault();
@@ -266,7 +267,7 @@
       `Hola, soy ${d.nombre} de ${d.empresa}.`,
       `Rol: ${d.cargo}`,
       d.tamano && `Tamaño: ${d.tamano}`,
-      `Necesito: ${d.necesidad}${d.plan ? ` (plan ${d.plan})` : ''}`,
+      `Necesito: ${d.necesidad}${d.plan ? ` (${d.plan})` : ''}`,
       `Contacto: ${d.contacto}`
     ].filter(Boolean).join('\n');
     const mail = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud desde smartciso.cl: ' + d.necesidad)}&body=${encodeURIComponent(text)}`;

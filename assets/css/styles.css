@@ -304,10 +304,20 @@ h2{font-weight:700;font-size:clamp(1.900rem,3.800vw,3rem)}
 .tier .checks{font-size:.950rem;flex:1;align-content:start}
 .tier__note{font-size:.840rem;color:var(--grey)}
 .tier .btn{margin-top:auto}
-.services{margin-top:44px;padding:30px;border-radius:24px;background:#fff;border:1px solid var(--line);display:grid;gap:18px;justify-items:center;text-align:center}
-.services h3{font-size:1.300rem}
-.services ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.services li{padding:8px 16px;border-radius:999px;background:var(--sky);border:1px solid var(--sky-2);font-weight:600;font-size:.900rem;color:var(--navy)}
+.svc-head{text-align:center;margin:76px auto 34px;max-width:680px}
+.svc-head h3{font-size:clamp(1.600rem,3vw,2.200rem);margin-bottom:10px}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{display:flex;flex-direction:column;gap:10px;padding:26px 22px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,border-color .3s}
+a.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--orange)}
+.svc__ico{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--orange-2));color:#fff;font-size:1.100rem;box-shadow:0 12px 24px -12px rgba(238,97,35,.8);margin-bottom:6px}
+.svc h4{font-size:1.120rem;line-height:1.25}
+.svc p{font-size:.920rem;flex:1}
+.svc__go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.900rem;color:var(--orange-2)}
+.svc__go svg{transition:transform .25s var(--ease)}
+a.svc:hover .svc__go svg{transform:translateX(4px)}
+.svc--cta{background:linear-gradient(150deg,var(--navy),var(--navy-3));border-color:transparent;color:#d5e0ec;align-items:flex-start}
+.svc--cta h4{color:#fff}
+.svc--cta .link{color:var(--amber);font-size:.900rem;white-space:normal}
 .sec--slim{padding:72px 0}
 
 /* ---------- Asesores ---------- */
@@ -368,6 +378,7 @@ h2{font-weight:700;font-size:clamp(1.900rem,3.800vw,3rem)}
   .hero__visual{max-width:540px;margin-inline:auto;width:100%}
   .caps,.quiz-grid,.faq,.roles,.cta__grid{grid-template-columns:1fr}
   .trigs,.steps,.tiers,.pways{grid-template-columns:1fr}
+  .svcs{grid-template-columns:repeat(2,1fr)}
   .tier--hot{transform:none}
   .cta__grid{text-align:center}
   .cta__alt{justify-content:center}
@@ -379,7 +390,7 @@ h2{font-weight:700;font-size:clamp(1.900rem,3.800vw,3rem)}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .posts,.caps__grid,.form__row{grid-template-columns:1fr}
+  .posts,.caps__grid,.form__row,.svcs{grid-template-columns:1fr}
   .role{padding:26px 22px}
   .form{padding:22px 18px}
   .wa span{display:none}
